@@ -1,0 +1,233 @@
+@extends('layouts.app')
+
+@section('title', 'Add Member')
+
+@section('content')
+
+<div class="page-header">
+    <div>
+        <h1>Add New Member</h1>
+        <p class="muted">
+            Register a new member who can borrow books from the library.
+        </p>
+    </div>
+
+    <a href="{{ route('borrowers.index') }}" class="btn btn-secondary">
+        ← Back to Members
+    </a>
+</div>
+
+
+<div class="card">
+
+    {{-- VALIDATION SUMMARY --}}
+    @if ($errors->any())
+        <div class="alert alert-error">
+            <strong>Please fix the following errors:</strong>
+
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+
+    <form method="POST" action="{{ route('borrowers.store') }}">
+
+        @csrf
+
+        <div class="form-grid">
+
+            {{-- MEMBER ID --}}
+            <div class="form-group">
+                <label for="member_code">
+                    Member ID <span class="required">*</span>
+                </label>
+
+                <input
+                    id="member_code"
+                    type="text"
+                    name="member_code"
+                    value="{{ old('member_code') }}"
+                    placeholder="e.g. LIB-2026-001"
+                    maxlength="50"
+                    class="@error('member_code') input-error @enderror"
+                    required
+                    autofocus
+                >
+
+                @error('member_code')
+                    <small class="field-error">
+                        {{ $message }}
+                    </small>
+                @enderror
+
+                <small class="form-help">
+                    Enter a unique ID for this library member.
+                </small>
+            </div>
+
+
+            {{-- NAME --}}
+            <div class="form-group">
+                <label for="name">
+                    Full Name <span class="required">*</span>
+                </label>
+
+                <input
+                    id="name"
+                    type="text"
+                    name="name"
+                    value="{{ old('name') }}"
+                    placeholder="Enter member's full name"
+                    maxlength="255"
+                    class="@error('name') input-error @enderror"
+                    required
+                >
+
+                @error('name')
+                    <small class="field-error">
+                        {{ $message }}
+                    </small>
+                @enderror
+            </div>
+
+
+            {{-- EMAIL --}}
+            <div class="form-group">
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    value="{{ old('email') }}"
+                    placeholder="member@example.com"
+                    maxlength="255"
+                    class="@error('email') input-error @enderror"
+                >
+
+                @error('email')
+                    <small class="field-error">
+                        {{ $message }}
+                    </small>
+                @enderror
+            </div>
+
+
+            {{-- PHONE --}}
+            <div class="form-group">
+                <label for="phone">
+                    Phone Number
+                </label>
+
+                <input
+                    id="phone"
+                    type="text"
+                    name="phone"
+                    value="{{ old('phone') }}"
+                    placeholder="e.g. 0912 345 6789"
+                    maxlength="50"
+                    class="@error('phone') input-error @enderror"
+                >
+
+                @error('phone')
+                    <small class="field-error">
+                        {{ $message }}
+                    </small>
+                @enderror
+            </div>
+
+
+            {{-- STATUS --}}
+            <div class="form-group">
+                <label for="status">
+                    Membership Status <span class="required">*</span>
+                </label>
+
+                <select
+                    id="status"
+                    name="status"
+                    class="@error('status') input-error @enderror"
+                    required
+                >
+                    <option
+                        value="Active"
+                        @selected(old('status', 'Active') === 'Active')
+                    >
+                        Active
+                    </option>
+
+                    <option
+                        value="Inactive"
+                        @selected(old('status') === 'Inactive')
+                    >
+                        Inactive
+                    </option>
+                </select>
+
+                @error('status')
+                    <small class="field-error">
+                        {{ $message }}
+                    </small>
+                @enderror
+
+                <small class="form-help">
+                    Only active members should be allowed to borrow books.
+                </small>
+            </div>
+
+
+            {{-- ADDRESS --}}
+            <div class="form-group">
+                <label for="address">
+                    Address
+                </label>
+
+                <textarea
+                    id="address"
+                    name="address"
+                    rows="4"
+                    maxlength="500"
+                    placeholder="Enter complete address"
+                    class="@error('address') input-error @enderror"
+                >{{ old('address') }}</textarea>
+
+                @error('address')
+                    <small class="field-error">
+                        {{ $message }}
+                    </small>
+                @enderror
+            </div>
+
+        </div>
+
+
+        {{-- ACTIONS --}}
+        <div class="form-actions">
+
+            <button
+                type="submit"
+                class="btn btn-success"
+            >
+                ✓ Save Member
+            </button>
+
+            <a
+                href="{{ route('borrowers.index') }}"
+                class="btn btn-secondary"
+            >
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+@endsection
